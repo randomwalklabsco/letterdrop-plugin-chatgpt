@@ -1,46 +1,24 @@
-# Letterdrop plugin
+# Letterdrop for ChatGPT
 
 We help sales teams identify accounts showing public evidence of vendor
 evaluation, understand the relevant business contacts and CRM context, and
 prioritize outreach or ad spend. Our signals support prioritization; they do
 not guarantee a live deal or purchase.
 
-We publish a Letterdrop MCP connector with three commands and a skill. They
-help Claude interpret our fields correctly and explain what the data supports
-instead of inferring meaning from field names.
+This repository is the Letterdrop plugin for ChatGPT: the Letterdrop MCP
+connector and a skill. The skill helps ChatGPT interpret our fields correctly
+and explain what the data supports instead of inferring meaning from field
+names.
 
-## Install
+## Connect in ChatGPT
 
-```
-/plugin marketplace add anthropics/claude-plugins-community
-/plugin install letterdrop@claude-community
-```
+1. In ChatGPT, open the plugin directory and find **Letterdrop**.
+2. Add it, then sign in with your Letterdrop account.
+3. Pick the workspace the connector should read. You need a Letterdrop
+   account; the connector reads the workspace you choose during
+   authorization.
 
-Or from a shell:
-
-```bash
-claude plugin marketplace add anthropics/claude-plugins-community
-claude plugin install letterdrop@claude-community
-```
-
-Then authenticate:
-
-```
-/mcp
-```
-
-Pick letterdrop and complete the browser sign-in. You need a Letterdrop
-account; the connector reads the workspace you choose during authorization.
-
-## Commands
-
-| Command | What it does |
-|---|---|
-| `/in-market-accounts [filter]` | Accounts showing competitor buying signals now, ranked for outreach |
-| `/account-brief <company>` | One account in depth: signals, committee, outreach history, CRM state |
-| `/buyer-filters [change]` | The buyer definition (company size, locations, job-title keywords per tab) that decides who counts as a valid lead; updated only on explicit confirmation |
-
-You do not have to use the commands — plain language works too:
+## What you can ask
 
 - "Find contacts in the US at companies with between 500 and 5,000 employees
   that are not already open opportunities or customers that may be evaluating
@@ -88,16 +66,6 @@ can distinguish it from documented API functionality.
 | `get_workflow_lead_execution` | read — how one person moved through a workflow, step by step |
 | `list_workspaces` | read |
 | `set_active_workspace` | write — switches which of your workspaces the connector reads |
-
-## ChatGPT
-
-We also publish this connector in the ChatGPT plugin directory. To use it in
-ChatGPT, open the plugin directory, find Letterdrop, add it, and sign in with
-your Letterdrop account; the connector reads the workspace you choose during
-authorization. This repository is the ChatGPT package: `plugin.json` and
-`mcp.json` sit at its root, and we build the upload with
-`scripts/build-openai-zip.sh`. The Claude plugin lives in
-https://github.com/randomwalklabsco/letterdrop-plugin.
 
 ## Data, sources and opt-out
 
@@ -186,15 +154,17 @@ Sign-in uses OAuth 2.1 with PKCE against `api.letterdrop.com`. There is no API
 key to paste, and the plugin stores no credentials. Grants carry `mcp.read` or
 `mcp.read mcp.write` — a read-only grant is never offered a write tool.
 
-## Development
+## Package
+
+`plugin.json` (listing, review cases and release notes) and `mcp.json` (the
+connector at `https://mcp.letterdrop.com/mcp`) sit at the root of this
+repository. Build the upload for the ChatGPT plugin directory with:
 
 ```bash
-claude --plugin-dir .          # load this plugin in a session
-claude plugin validate .       # manifest, commands, skills
-claude plugin validate . --strict
+scripts/build-openai-zip.sh
 ```
 
-Evals live in `evals/`. Run them with `claude plugin eval .`
+The ZIP lands in `dist/`.
 
 ## Links
 
