@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "letterdrop",
-  "version": "1.6.4",
+  "version": "1.6.5",
   "description": "Find the accounts that are in a competitor's sales cycle right now, see who is involved, and check what your CRM already says, so outreach and ad spend go to companies that are actually in market. Returns business contact details only.",
   "author": {
     "name": "Letterdrop",
