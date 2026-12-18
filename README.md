@@ -11,6 +11,7 @@ Use it to:
 - Build audiences: export an ad audience or contact list as a CSV link.
 - Manage targeting: target accounts, buyer filters and your company description.
 - See engagement with your own team's content, and how a lead moved through a workflow.
+- Run ads: sync your account lists to your connected ad account, create draft campaigns and ads, turn them on or off, and report their results.
 
 Signals support prioritization; they don't guarantee a live deal or purchase.
 
@@ -71,6 +72,12 @@ endpoints in our public API documentation.
 | `get_public_profile` | read — anyone's public profile from their profile URL, and their content from the last 90 days |
 | `list_workspaces` | read |
 | `set_active_workspace` | write — switches which of your workspaces the connector reads |
+| `ads_status` | read — the ads setup: linked ad account, audiences, campaigns, and what blocks a new campaign |
+| `ads_results` | read — spend, impressions, clicks and leads for the Letterdrop campaigns |
+| `ads_sync_audience` | write — uploads the account and exclusion lists (company names and domains, no people) to the ad account |
+| `ads_create_campaign` | write — creates a draft campaign (image, message or conversation ad); spends nothing |
+| `ads_add_ad` | write — adds a draft ad to that campaign, with a lead form when it has one; spends nothing |
+| `ads_update_campaign` | write — changes the daily budget, or turns a campaign on (starts spending, after you confirm) or off |
 
 ## Data, sources and opt-out
 
@@ -96,8 +103,12 @@ information, government identifiers, or information about a person's private
 life. We do not collect or infer sensitive categories such as health,
 religion, political opinions, or trade-union membership; if we receive that
 kind of information accidentally, we remove it. The MCP connector reads and
-updates Letterdrop data in your workspace. It does not contact people or send
-email, messages, or sequences.
+updates Letterdrop data in your workspace. It does not send email, direct
+messages or sequences. Its ads tools work in the ad account you connect to
+Letterdrop: they upload company lists (names and domains, no people), create
+draft campaigns and ads, including message ads that the ad platform delivers
+to people at the targeted companies, and turn campaigns on or off. A campaign
+spends nothing until you confirm turning it on.
 
 ### Where the data comes from
 
@@ -166,8 +177,11 @@ connector at `https://mcp.letterdrop.com/mcp`) sit at the root of this
 repository. Build the upload for the ChatGPT plugin directory with:
 
 ```bash
-scripts/build-openai-zip.sh
+REVIEW_WORKFLOW_LEAD=<work email> scripts/build-openai-zip.sh
 ```
+
+One review test case names a person from Letterdrop's demo workspace. Their
+email is passed in at build time and is not stored in this repository.
 
 The ZIP lands in `dist/`.
 
