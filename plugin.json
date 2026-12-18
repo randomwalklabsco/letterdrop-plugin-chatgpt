@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "letterdrop",
-  "version": "1.6.6",
-  "description": "Find the accounts that are in a competitor's sales cycle right now, see who is involved, and check what your CRM already says, so outreach and ad spend go to companies that are actually in market. Returns business contact details only.",
+  "version": "1.6.7",
+  "description": "Find accounts showing public evidence of competitor evaluation, the business contacts involved, and your CRM context, so outreach and ad spend go to in-market accounts. Returns business contact details only (no personal email or phone); anyone listed can opt out by emailing privacy@letterdrop.com.",
   "author": {
     "name": "Letterdrop",
     "url": "https://letterdrop.com"
@@ -40,7 +40,7 @@
         "termsOfServiceURL": "https://letterdrop.com/terms",
         "defaultPrompt": [
           "Which accounts should we reach out to this week?",
-          "Give me a brief on Acme before my call.",
+          "Give me a brief on Papaya Global before my call.",
           "What changed in our competitor signals since Monday?"
         ],
         "brandColor": "#1F5BFF",
