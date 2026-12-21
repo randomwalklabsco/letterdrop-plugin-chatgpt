@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "letterdrop",
-  "version": "1.6.7",
+  "version": "1.6.8",
   "description": "Find accounts showing public evidence of competitor evaluation, the business contacts involved, and your CRM context, so outreach and ad spend go to in-market accounts. Returns business contact details only (no personal email or phone); anyone listed can opt out by emailing privacy@letterdrop.com.",
   "author": {
     "name": "Letterdrop",
